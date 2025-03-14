@@ -1,13 +1,12 @@
 package nz.ac.auckland.se281;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
-
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
   private Storage database;
+
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {
     // Initialise the database
@@ -29,17 +28,16 @@ public class OperatorManagementSystem {
         MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(numResults), "s", ":");
         break;
     }
-    
   }
 
   public void createOperator(String operatorName, String location) {
-    //Name too short
+    // Name too short
     if (operatorName.length() < 3) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
     }
 
     if (Location.fromString(location) == null) {
-      //Invalid location
+      // Invalid location
       MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
     } else {
       // Valid input
@@ -53,17 +51,20 @@ public class OperatorManagementSystem {
         operatorInitials.append(word.charAt(0));
       }
 
-      // Create operator id 
-      id = this.database.searchOperator(location).size();      
-      operatorId = String.format("%s-%s-%03d", operatorInitials, Location.fromString(location).getLocationAbbreviation(), id);
+      // Create operator id
+      id = this.database.searchOperator(location).size();
+      operatorId =
+          String.format(
+              "%s-%s-%03d",
+              operatorInitials, Location.fromString(location).getLocationAbbreviation(), id);
 
       // Create operator and add to database
       Operator newOperator = new Operator(operatorName, location, id, operatorId);
       this.database.createOperator(newOperator);
 
-      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, Location.fromString(location).getFullName());
+      MessageCli.OPERATOR_CREATED.printMessage(
+          operatorName, operatorId, Location.fromString(location).getFullName());
     }
-
   }
 
   public void viewActivities(String operatorId) {
