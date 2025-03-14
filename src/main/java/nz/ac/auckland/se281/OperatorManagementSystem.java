@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import nz.ac.auckland.se281.Types.Location;
@@ -28,6 +29,7 @@ public class OperatorManagementSystem {
         MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(numResults), "s", ":");
         break;
     }
+    
   }
 
   public void createOperator(String operatorName, String location) {
@@ -40,7 +42,26 @@ public class OperatorManagementSystem {
       //Invalid location
       MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
     } else {
-      
+      // Valid input
+      StringBuilder operatorInitials;
+      int id;
+      String operatorId;
+
+      // String builder to create the operator initials
+      operatorInitials = new StringBuilder();
+      for (String word : operatorName.split(" ")) {
+        operatorInitials.append(word);
+      }
+
+      // Create operator id 
+      id = this.database.searchOperator(location).size();      
+      operatorId = String.format("%s-%s-%03d", operatorInitials, Location.fromString(location).getLocationAbbreviation(), id);
+
+      // Create operator and add to database
+      Operator newOperator = new Operator(operatorName, location, id, operatorId);
+      this.database.createOperator(newOperator);
+
+      MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, Location.fromString(location).getFullName());
     }
 
   }
