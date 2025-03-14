@@ -50,7 +50,7 @@ public class OperatorManagementSystem {
       // String builder to create the operator initials
       operatorInitials = new StringBuilder();
       for (String word : operatorName.split(" ")) {
-        operatorInitials.append(word);
+        operatorInitials.append(word.charAt(0));
       }
 
       // Create operator id 
