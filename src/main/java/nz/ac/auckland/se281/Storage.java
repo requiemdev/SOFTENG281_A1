@@ -1,8 +1,6 @@
-package nz.ac;
+package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
-
-import nz.ac.auckland.se281.Operator;
 
 public class Storage {
     private ArrayList<Operator> operators;
@@ -14,10 +12,17 @@ public class Storage {
 
     public void createOperator(Operator operator) {
         // Add operator logic
+        operators.add(operator);
     }
 
-    public void searchOperator(String keyword) {
-        //Search operator logic
-    }
+    public ArrayList<Operator> searchOperator(String keyword) {
+        ArrayList<Operator> results = new ArrayList<Operator>();
 
+        for (Operator operator : operators) {
+            if (operator.name == keyword || operator.location == keyword) {
+                results.add(operator);
+            }
+        }
+        return results;
+    }
 }

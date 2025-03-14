@@ -1,17 +1,48 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
+
+import nz.ac.auckland.se281.Types.Location;
+
 public class OperatorManagementSystem {
 
+  private Storage database;
   // Do not change the parameters of the constructor
-  public OperatorManagementSystem() {}
+  public OperatorManagementSystem() {
+    // Initialise the database
+    this.database = new Storage();
+  }
 
   public void searchOperators(String keyword) {
-    // TODO implement
-    System.out.println("There are no matching operators found.");
+    ArrayList<Operator> results = this.database.searchOperator(keyword);
+    int numResults = results.size();
+
+    switch (numResults) {
+      case 0:
+        System.out.println("There are no matching operators found.");
+        return;
+      case 1:
+        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+        break;
+      default:
+        MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(numResults), "s", ":");
+        break;
+    }
   }
 
   public void createOperator(String operatorName, String location) {
-    // TODO implement
+    //Name too short
+    if (operatorName.length() < 3) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
+    }
+
+    if (Location.fromString(location) == null) {
+      //Invalid location
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+    } else {
+      
+    }
+
   }
 
   public void viewActivities(String operatorId) {
