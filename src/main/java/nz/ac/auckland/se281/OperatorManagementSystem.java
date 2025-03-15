@@ -17,6 +17,7 @@ public class OperatorManagementSystem {
     ArrayList<Operator> results = this.database.searchOperator(keyword);
     int numResults = results.size();
 
+    // Logic for outputting number of results found
     switch (numResults) {
       case 0:
         System.out.println("There are no matching operators found.");
@@ -29,8 +30,11 @@ public class OperatorManagementSystem {
         break;
     }
 
+    // Printing each successful result entry
     for (Operator result : results) {
-      MessageCli.OPERATOR_ENTRY.printMessage(result.name, result.operatorId, Location.fromString(result.location).getFullName());;
+      MessageCli.OPERATOR_ENTRY.printMessage(
+          result.name, result.operatorId, Location.fromString(result.location).getFullName());
+      ;
     }
   }
 
@@ -38,11 +42,24 @@ public class OperatorManagementSystem {
     // Name too short
     if (operatorName.length() < 3) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
+      return;
+    }
+
+    // Search the database for location, and if there is an entry with same name, reject
+    ArrayList<Operator> duplicateEntry = this.database.searchOperator(location);
+
+    for (Operator entry : duplicateEntry) {
+      if (entry.name.equals(operatorName)) {
+        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
+            operatorName, Location.fromString(location).getFullName());
+        return;
+      }
     }
 
     if (Location.fromString(location) == null) {
       // Invalid location
       MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+      return;
     } else {
       // Valid input
       StringBuilder operatorInitials;
