@@ -14,6 +14,11 @@ public class OperatorManagementSystem {
   }
 
   public void searchOperators(String keyword) {
+
+    if (Location.fromString(keyword) != null) {
+      keyword = Location.fromString(keyword).getLocationAbbreviation();
+    }
+
     ArrayList<Operator> results = this.database.searchOperator(keyword);
     int numResults = results.size();
 
@@ -80,7 +85,7 @@ public class OperatorManagementSystem {
               operatorInitials, Location.fromString(location).getLocationAbbreviation(), id);
 
       // Create operator and add to database
-      Operator newOperator = new Operator(operatorName, location, id, operatorId);
+      Operator newOperator = new Operator(operatorName, Location.fromString(location).getLocationAbbreviation(), id, operatorId);
       this.database.createOperator(newOperator);
 
       MessageCli.OPERATOR_CREATED.printMessage(
