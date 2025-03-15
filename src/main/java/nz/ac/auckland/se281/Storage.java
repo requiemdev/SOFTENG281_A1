@@ -22,7 +22,7 @@ public class Storage {
 
     // Add each matching entry to result arraylist
     for (Operator operator : operators) {
-      if (operator.name.equals(keyword) || operator.location.equals(keyword) || "*".equals(keyword)) {
+      if (operator.name.contains(keyword) || Location.fromString(operator.locationEnglish).getLocationAbbreviation().contains(keyword) || operator.locationEnglish.contains(keyword) || operator.locationTeReo.contains(keyword) || "*".equals(keyword)) {
         results.add(operator);
       }
     }

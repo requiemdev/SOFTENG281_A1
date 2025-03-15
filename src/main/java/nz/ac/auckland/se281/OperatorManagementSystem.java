@@ -14,10 +14,7 @@ public class OperatorManagementSystem {
   }
 
   public void searchOperators(String keyword) {
-
-    if (Location.fromString(keyword) != null) {
-      keyword = Location.fromString(keyword).getLocationAbbreviation();
-    }
+    keyword = keyword.strip();
 
     ArrayList<Operator> results = this.database.searchOperator(keyword);
     int numResults = results.size();
@@ -38,7 +35,9 @@ public class OperatorManagementSystem {
     // Printing each successful result entry
     for (Operator result : results) {
       MessageCli.OPERATOR_ENTRY.printMessage(
-          result.name, result.operatorId, Location.fromString(result.location).getFullName());
+          result.name,
+          result.operatorId,
+          Location.fromString(result.locationEnglish).getFullName());
       ;
     }
   }
@@ -51,7 +50,8 @@ public class OperatorManagementSystem {
     }
 
     // Search the database for location, and if there is an entry with same name, reject
-    ArrayList<Operator> duplicateEntry = this.database.searchOperator(location);
+    ArrayList<Operator> duplicateEntry =
+        this.database.searchOperator(Location.fromString(location).getNameEnglish());
 
     for (Operator entry : duplicateEntry) {
       if (entry.name.equals(operatorName)) {
@@ -85,7 +85,13 @@ public class OperatorManagementSystem {
               operatorInitials, Location.fromString(location).getLocationAbbreviation(), id);
 
       // Create operator and add to database
-      Operator newOperator = new Operator(operatorName, Location.fromString(location).getLocationAbbreviation(), id, operatorId);
+      Operator newOperator =
+          new Operator(
+              operatorName,
+              Location.fromString(location).getNameEnglish(),
+              Location.fromString(location).getNameTeReo(),
+              id,
+              operatorId);
       this.database.createOperator(newOperator);
 
       MessageCli.OPERATOR_CREATED.printMessage(
