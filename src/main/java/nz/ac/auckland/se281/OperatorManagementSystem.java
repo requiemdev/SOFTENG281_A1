@@ -52,7 +52,7 @@ public class OperatorManagementSystem {
       }
 
       // Create operator id
-      id = this.database.searchOperator(location).size();
+      id = this.database.searchOperator(location).size() + 1;
       operatorId =
           String.format(
               "%s-%s-%03d",
