@@ -28,6 +28,10 @@ public class OperatorManagementSystem {
         MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(numResults), "s", ":");
         break;
     }
+
+    for (Operator result : results) {
+      MessageCli.OPERATOR_ENTRY.printMessage(result.name, result.operatorId, Location.fromString(result.location).getFullName());;
+    }
   }
 
   public void createOperator(String operatorName, String location) {

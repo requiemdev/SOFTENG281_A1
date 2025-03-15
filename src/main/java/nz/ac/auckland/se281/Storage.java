@@ -19,7 +19,7 @@ public class Storage {
     ArrayList<Operator> results = new ArrayList<Operator>();
 
     for (Operator operator : operators) {
-      if (operator.name == keyword || operator.location == keyword || keyword == "*") {
+      if (operator.name.equals(keyword) || operator.location.equals(keyword) || "*".equals(keyword)) {
         results.add(operator);
       }
     }
