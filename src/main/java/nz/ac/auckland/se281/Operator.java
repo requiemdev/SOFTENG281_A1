@@ -27,10 +27,11 @@ public class Operator {
 
   // Individual operator match search to aid searchOperator method
   public Operator getOperatorMatch(String keyword) {
+    keyword = keyword.strip().toLowerCase();
     if (this.name.contains(keyword)
-        || this.locationEnglish.contains(keyword)
-        || this.locationTeReo.contains(keyword)
-        || this.locationAbb.contains(keyword)
+        || this.locationEnglish.toLowerCase().contains(keyword)
+        || this.locationTeReo.toLowerCase().contains(keyword)
+        || this.locationAbb.toLowerCase().contains(keyword)
         || keyword.equals("*")) {
       return this;
     }

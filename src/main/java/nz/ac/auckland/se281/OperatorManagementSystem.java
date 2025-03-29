@@ -75,7 +75,7 @@ public class OperatorManagementSystem {
     // String builder to create the operator initials
     operatorInitials = new StringBuilder();
     for (String word : operatorName.split(" ")) {
-      operatorInitials.append(word.charAt(0));
+      operatorInitials.append(word.substring(0, 1).toUpperCase());
     }
 
     // Create operator id
