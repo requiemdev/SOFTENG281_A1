@@ -49,6 +49,12 @@ public class OperatorManagementSystem {
       return;
     }
 
+    if (Location.fromString(location) == null) {
+      // Invalid location
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+      return;
+    }
+
     // Search the database for location, and if there is an entry with same name, reject
     ArrayList<Operator> duplicateEntry =
         this.database.searchOperator(Location.fromString(location).getNameEnglish());
@@ -61,43 +67,37 @@ public class OperatorManagementSystem {
       }
     }
 
-    if (Location.fromString(location) == null) {
-      // Invalid location
-      MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
-      return;
-    } else {
-      // Valid input
-      StringBuilder operatorInitials;
-      int id;
-      String operatorId;
+    // Valid input
+    StringBuilder operatorInitials;
+    int id;
+    String operatorId;
 
-      // String builder to create the operator initials
-      operatorInitials = new StringBuilder();
-      for (String word : operatorName.split(" ")) {
-        operatorInitials.append(word.charAt(0));
-      }
-
-      // Create operator id
-      id = this.database.searchOperator(location).size() + 1;
-      operatorId =
-          String.format(
-              "%s-%s-%03d",
-              operatorInitials, Location.fromString(location).getLocationAbbreviation(), id);
-
-      // Create operator and add to database
-      Operator newOperator =
-          new Operator(
-              operatorName,
-              Location.fromString(location).getNameEnglish(),
-              Location.fromString(location).getNameTeReo(),
-              Location.fromString(location).getLocationAbbreviation(),
-              id,
-              operatorId);
-      this.database.createOperator(newOperator);
-
-      MessageCli.OPERATOR_CREATED.printMessage(
-          operatorName, operatorId, Location.fromString(location).getFullName());
+    // String builder to create the operator initials
+    operatorInitials = new StringBuilder();
+    for (String word : operatorName.split(" ")) {
+      operatorInitials.append(word.charAt(0));
     }
+
+    // Create operator id
+    id = this.database.searchOperator(location).size() + 1;
+    operatorId =
+        String.format(
+            "%s-%s-%03d",
+            operatorInitials, Location.fromString(location).getLocationAbbreviation(), id);
+
+    // Create operator and add to database
+    Operator newOperator =
+        new Operator(
+            operatorName,
+            Location.fromString(location).getNameEnglish(),
+            Location.fromString(location).getNameTeReo(),
+            Location.fromString(location).getLocationAbbreviation(),
+            id,
+            operatorId);
+    this.database.createOperator(newOperator);
+
+    MessageCli.OPERATOR_CREATED.printMessage(
+        operatorName, operatorId, Location.fromString(location).getFullName());
   }
 
   public void viewActivities(String operatorId) {
