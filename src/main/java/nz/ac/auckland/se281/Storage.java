@@ -26,4 +26,10 @@ public class Storage {
     }
     return results;
   }
+
+
+  // Retrieve raw database if needed.
+  public ArrayList<Operator> getDatabase() {
+    return this.operators;
+  }
 }
