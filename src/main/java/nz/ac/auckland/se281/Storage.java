@@ -15,9 +15,10 @@ public class Storage {
     operators.add(operator);
   }
 
+
   public ArrayList<Operator> searchOperator(String keyword) {
     ArrayList<Operator> results = new ArrayList<Operator>();
-
+    // Search operators with matches
     for (Operator operator : this.operators) {
       if (operator.getOperatorMatch(keyword) != null) {
         results.add(operator);

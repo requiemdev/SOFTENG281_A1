@@ -25,6 +25,7 @@ public class Operator {
     this.operatorId = operatorId;
   }
 
+  // Individual operator match search to aid searchOperator method
   public Operator getOperatorMatch(String keyword) {
     if (this.name.contains(keyword)
         || this.locationEnglish.contains(keyword)
@@ -35,6 +36,9 @@ public class Operator {
     }
     return null;
   }
+
+
+  // Methods to retrieve private fields
 
   public String getName() {
     return this.name;
@@ -47,4 +51,9 @@ public class Operator {
   public String getLocationEn() {
     return this.locationEnglish;
   }
+
+  public String getLocationTeReo() {
+    return this.locationTeReo;
+  }
+
 }
