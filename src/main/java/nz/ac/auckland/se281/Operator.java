@@ -1,18 +1,50 @@
 package nz.ac.auckland.se281;
 
+
 public class Operator {
   // Initialise the Operator class
-  public String name;
-  public String locationEnglish;
-  public String locationTeReo;
-  public int id;
-  public String operatorId;
+  private String name;
+  private String locationEnglish;
+  private String locationTeReo;
+  private String locationAbb;
+  private int id;
+  private String operatorId;
 
-  public Operator(String name, String locationEnglish, String locationTeReo, int id, String operatorId) {
+  public Operator(
+      String name,
+      String locationEnglish,
+      String locationTeReo,
+      String locationAbb,
+      int id,
+      String operatorId) {
     this.name = name;
     this.locationEnglish = locationEnglish;
     this.locationTeReo = locationTeReo;
+    this.locationAbb = locationAbb;
     this.id = id;
     this.operatorId = operatorId;
+  }
+
+  public Operator getOperatorMatch(String keyword) {
+    if (this.name.contains(keyword)
+        || this.locationEnglish.contains(keyword)
+        || this.locationTeReo.contains(keyword)
+        || this.locationAbb.contains(keyword)
+        || keyword.equals("*")) {
+      return this;
+    }
+    return null;
+  }
+
+  public String getName() {
+    return this.name;
+  }
+
+  public String getOperatorId() {
+    return this.operatorId;
+  }
+
+  public String getLocationEn() {
+    return this.locationEnglish;
   }
 }

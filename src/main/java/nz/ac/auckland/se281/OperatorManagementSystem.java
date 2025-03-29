@@ -35,9 +35,9 @@ public class OperatorManagementSystem {
     // Printing each successful result entry
     for (Operator result : results) {
       MessageCli.OPERATOR_ENTRY.printMessage(
-          result.name,
-          result.operatorId,
-          Location.fromString(result.locationEnglish).getFullName());
+          result.getName(),
+          result.getOperatorId(),
+          Location.fromString(result.getLocationEn()).getFullName());
       ;
     }
   }
@@ -54,7 +54,7 @@ public class OperatorManagementSystem {
         this.database.searchOperator(Location.fromString(location).getNameEnglish());
 
     for (Operator entry : duplicateEntry) {
-      if (entry.name.equals(operatorName)) {
+      if (entry.getName().equals(operatorName)) {
         MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
             operatorName, Location.fromString(location).getFullName());
         return;
@@ -90,6 +90,7 @@ public class OperatorManagementSystem {
               operatorName,
               Location.fromString(location).getNameEnglish(),
               Location.fromString(location).getNameTeReo(),
+              Location.fromString(location).getLocationAbbreviation(),
               id,
               operatorId);
       this.database.createOperator(newOperator);
