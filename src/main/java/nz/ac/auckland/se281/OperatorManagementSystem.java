@@ -43,6 +43,7 @@ public class OperatorManagementSystem {
   }
 
   public void createOperator(String operatorName, String location) {
+    operatorName = operatorName.strip();
     // Name too short
     if (operatorName.length() < 3) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
