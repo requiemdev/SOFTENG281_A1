@@ -5,12 +5,12 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
-  private Storage database;
+  private OperatorStorage database;
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {
     // Initialise the database
-    this.database = new Storage();
+    this.database = new OperatorStorage();
   }
 
   public void searchOperators(String keyword) {
@@ -95,7 +95,7 @@ public class OperatorManagementSystem {
             Location.fromString(location).getLocationAbbreviation(),
             id,
             operatorId);
-    this.database.createOperator(newOperator);
+    this.database.addEntry(newOperator);
 
     MessageCli.OPERATOR_CREATED.printMessage(
         operatorName, operatorId, Location.fromString(location).getFullName());
