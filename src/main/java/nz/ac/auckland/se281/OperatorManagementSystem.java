@@ -5,12 +5,12 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
-  private OperatorStorage database;
+  private OperatorStorage<Operator> database;
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {
     // Initialise the database
-    this.database = new OperatorStorage();
+    this.database = new OperatorStorage<>();
   }
 
   public void searchOperators(String keyword) {
