@@ -5,18 +5,19 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
-  private OperatorStorage<Operator> database;
+  private OperatorStorage<Operator> operatorDatabase;
+  private ActivityStorage<Activity> activityoperatorDatabase;
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {
-    // Initialise the database
-    this.database = new OperatorStorage<>();
+    // Initialise the operatorDatabase
+    this.operatorDatabase = new OperatorStorage<>();
   }
 
   public void searchOperators(String keyword) {
     keyword = keyword.strip();
 
-    ArrayList<Operator> results = this.database.searchOperator(keyword);
+    ArrayList<Operator> results = this.operatorDatabase.searchOperator(keyword);
     int numResults = results.size();
 
     // Logic for outputting number of results found
@@ -56,9 +57,9 @@ public class OperatorManagementSystem {
       return;
     }
 
-    // Search the database for location, and if there is an entry with same name, reject
+    // Search the operatorDatabase for location, and if there is an entry with same name, reject
     ArrayList<Operator> duplicateEntry =
-        this.database.searchOperator(Location.fromString(location).getNameEnglish());
+        this.operatorDatabase.searchOperator(Location.fromString(location).getNameEnglish());
 
     for (Operator entry : duplicateEntry) {
       if (entry.getName().equals(operatorName)) {
@@ -80,13 +81,13 @@ public class OperatorManagementSystem {
     }
 
     // Create operator id
-    id = this.database.searchOperator(location).size() + 1;
+    id = this.operatorDatabase.searchOperator(location).size() + 1;
     operatorId =
         String.format(
             "%s-%s-%03d",
             operatorInitials, Location.fromString(location).getLocationAbbreviation(), id);
 
-    // Create operator and add to database
+    // Create operator and add to operatorDatabase
     Operator newOperator =
         new Operator(
             operatorName,
@@ -95,7 +96,7 @@ public class OperatorManagementSystem {
             Location.fromString(location).getLocationAbbreviation(),
             id,
             operatorId);
-    this.database.addEntry(newOperator);
+    this.operatorDatabase.addEntry(newOperator);
 
     MessageCli.OPERATOR_CREATED.printMessage(
         operatorName, operatorId, Location.fromString(location).getFullName());
