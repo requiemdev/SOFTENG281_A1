@@ -35,6 +35,14 @@ public class Activity {
     return null;
   }
 
+  public Activity getActivityMatchOperatorId(String keyword) {
+    keyword = keyword.strip().toLowerCase();
+    if (this.operatorId.toLowerCase().contains(keyword)) {
+      return this;
+    }
+    return null;
+  }
+
   public String getOperatorId() {
     return this.operatorId;
   }

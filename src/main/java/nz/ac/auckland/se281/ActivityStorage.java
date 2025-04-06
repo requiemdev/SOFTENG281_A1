@@ -18,4 +18,15 @@ public class ActivityStorage<T extends Activity> extends Storage<T> {
     }
     return results;
   }
+
+  public ArrayList<T> searchOperatorId(String operatorId) {
+    ArrayList<T> results = new ArrayList<>();
+    // Search operators with matches
+    for (T activity : this.database) {
+      if (activity.getActivityMatchOperatorId(operatorId) != null) {
+        results.add(activity);
+      }
+    }
+    return results;
+  }
 }

@@ -113,7 +113,7 @@ public class OperatorManagementSystem {
       return;
     }
 
-    ArrayList<Activity> activities = this.activityDatabase.search(operatorId);
+    ArrayList<Activity> activities = this.activityDatabase.searchOperatorId(operatorId);
     if (activities.isEmpty()) {
       System.out.println("There are no matching activities found.");
     }
@@ -156,7 +156,7 @@ public class OperatorManagementSystem {
 
     ActivityType type = Types.ActivityType.fromString(activityType.toLowerCase());
 
-    String activityId = String.format("%s-%03d", operatorId, (this.activityDatabase.search(operatorId).size() + 1));
+    String activityId = String.format("%s-%03d", operatorId, (this.activityDatabase.searchOperatorId(operatorId).size() + 1));
 
     this.activityDatabase.addEntry(new Activity(activityName, type, operatorId, activityId, Location.fromString(currentOperator.getLocationEn())));
     MessageCli.ACTIVITY_CREATED.printMessage(activityName, activityId, type.toString(), currentOperator.getName());
