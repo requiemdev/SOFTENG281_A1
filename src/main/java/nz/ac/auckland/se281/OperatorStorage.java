@@ -2,13 +2,13 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 
-public class OperatorStorage<T extends Operator> extends Storage<T>{
-    public OperatorStorage() {
-        super();
-    }
+public class OperatorStorage<T extends Operator> extends Storage<T> {
+  public OperatorStorage() {
+    super();
+  }
 
-    @Override
-    public ArrayList<T> search(String keyword) {
+  @Override
+  public ArrayList<T> search(String keyword) {
     ArrayList<T> results = new ArrayList<>();
     // Search operators with matches
     for (T operator : this.database) {
@@ -18,5 +18,13 @@ public class OperatorStorage<T extends Operator> extends Storage<T>{
     }
     return results;
   }
-  
+
+  public boolean operatorIdExists(String operatorId) {
+    for (T operator : this.database) {
+      if (operator.getOperatorId().equals(operatorId)) {
+        return true;
+      }
+    }
+    return false;
+  }
 }

@@ -6,12 +6,13 @@ import nz.ac.auckland.se281.Types.Location;
 public class OperatorManagementSystem {
 
   private OperatorStorage<Operator> operatorDatabase;
-  private ActivityStorage<Activity> activityoperatorDatabase;
+  private ActivityStorage<Activity> activityDatabase;
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {
     // Initialise the operatorDatabase
     this.operatorDatabase = new OperatorStorage<>();
+    this.activityDatabase = new ActivityStorage<>();
   }
 
   public void searchOperators(String keyword) {
@@ -103,7 +104,32 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    // TODO implement
+    operatorId = operatorId.strip();
+
+    if (this.operatorDatabase.operatorIdExists(operatorId) == false) {
+      MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+      return;
+    }
+
+    ArrayList<Activity> activities = this.activityDatabase.search(operatorId);
+    if (activities.isEmpty()) {
+      System.out.println("There are no matching activities found.");
+    }
+    int numResults = activities.size();
+
+    // Logic for outputting number of results found
+    switch (numResults) {
+      case 0:
+        System.out.println("There are no matching activities found.");
+        return;
+      case 1:
+        MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "", ":");
+        break;
+      default:
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numResults), "s", ":");
+        break;
+    }
+      
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
