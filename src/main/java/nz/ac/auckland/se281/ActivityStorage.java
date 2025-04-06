@@ -9,6 +9,13 @@ public class ActivityStorage<T extends Activity> extends Storage<T> {
 
   @Override
   public ArrayList<T> search(String keyword) {
-    return new ArrayList<>();
+    ArrayList<T> results = new ArrayList<>();
+    // Search operators with matches
+    for (T activity : this.database) {
+      if (activity.getActivityMatch(keyword) != null) {
+        results.add(activity);
+      }
+    }
+    return results;
   }
 }

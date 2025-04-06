@@ -2,6 +2,7 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 import nz.ac.auckland.se281.Types.Location;
+import nz.ac.auckland.se281.Types.ActivityType;
 
 public class OperatorManagementSystem {
 
@@ -106,6 +107,7 @@ public class OperatorManagementSystem {
   public void viewActivities(String operatorId) {
     operatorId = operatorId.strip();
 
+    // Check if the operator id exists
     if (this.operatorDatabase.operatorIdExists(operatorId) == false) {
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
@@ -134,6 +136,25 @@ public class OperatorManagementSystem {
 
   public void createActivity(String activityName, String activityType, String operatorId) {
     // TODO implement
+    activityName = activityName.strip();
+    if (activityName.length() < 3) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+      return;
+    }
+
+    // Check if the operator id exists
+    if (this.operatorDatabase.operatorIdExists(operatorId) == false) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+      return;
+    }
+
+    Operator currentOperator = this.operatorDatabase.fetchOperatorFromId(operatorId);
+
+    ActivityType type = Types.ActivityType.fromString(activityType.toLowerCase());
+
+    this.activityDatabase.addEntry(new Activity(activityName, type, operatorId));
+    MessageCli.ACTIVITY_CREATED.printMessage(activityName, (String.format("%s-%03d", operatorId, (this.activityDatabase.search(operatorId).size()))), type.toString(), currentOperator.getName());
+
   }
 
   public void searchActivities(String keyword) {

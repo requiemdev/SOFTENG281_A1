@@ -13,6 +13,13 @@ public class Activity {
         this.operatorId = operatorId;
     }
 
-    
+    public Activity getActivityMatch(String keyword) {
+        keyword = keyword.strip().toLowerCase();
+        if (this.operatorId.toLowerCase().contains(keyword)
+            || keyword.equals("*")) {
+          return this;
+        }
+        return null;
+      }
     
 }

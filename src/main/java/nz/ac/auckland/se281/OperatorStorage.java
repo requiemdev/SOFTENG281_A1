@@ -27,4 +27,13 @@ public class OperatorStorage<T extends Operator> extends Storage<T> {
     }
     return false;
   }
-}
+
+  public Operator fetchOperatorFromId(String operatorId) {
+    for (T operator : this.database) {
+      if (operator.getOperatorId().equals(operatorId)) {
+        return operator;
+      }
+    }
+    return null;
+  }
+ }
