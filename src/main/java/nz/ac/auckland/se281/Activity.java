@@ -1,38 +1,57 @@
 package nz.ac.auckland.se281;
 
+
 import nz.ac.auckland.se281.Types.ActivityType;
 
 public class Activity {
-    private String activityName;
-    private ActivityType type;
-    private String operatorId;
-    public String activityId;
+  private String activityName;
+  private ActivityType type;
+  private String operatorId;
+  public String activityId;
+  public Types.Location location;
 
-    public Activity(String activityName, ActivityType type, String operatorId, String activityId) {
-        this.activityName = activityName;
-        this.type = type;
-        this.operatorId = operatorId;
-        this.activityId = activityId;
+  public Activity(
+      String activityName,
+      ActivityType type,
+      String operatorId,
+      String activityId,
+      Types.Location location) {
+    this.activityName = activityName;
+    this.type = type;
+    this.operatorId = operatorId;
+    this.activityId = activityId;
+    this.location = location;
+  }
+
+  public Activity getActivityMatch(String keyword) {
+    keyword = keyword.strip().toLowerCase();
+    if (this.operatorId.toLowerCase().contains(keyword)
+        || this.activityName.toLowerCase().contains(keyword)
+        || this.location.toString().toLowerCase().contains(keyword)
+        || this.type.toString().toLowerCase().contains(keyword)
+        || keyword.equals("*")) {
+      return this;
     }
+    return null;
+  }
 
-    public Activity getActivityMatch(String keyword) {
-        keyword = keyword.strip().toLowerCase();
-        if (this.operatorId.toLowerCase().contains(keyword)
-            || keyword.equals("*")) {
-          return this;
-        }
-        return null;
-      }
-    
-      public String getName() {
-        return this.activityName;
-      }
+  public String getOperatorId() {
+    return this.operatorId;
+  }
 
-      public ActivityType getType() {
-        return this.type;
-      }
+  public String getName() {
+    return this.activityName;
+  }
 
-      public String getActivityId() {
-        return this.activityId;
-      }
+  public ActivityType getType() {
+    return this.type;
+  }
+
+  public String getActivityId() {
+    return this.activityId;
+  }
+
+  public Types.Location getLocation() {
+    return this.location;
+  }
 }

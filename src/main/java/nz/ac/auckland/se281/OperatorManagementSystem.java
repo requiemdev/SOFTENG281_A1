@@ -125,7 +125,7 @@ public class OperatorManagementSystem {
         System.out.println("There are no matching activities found.");
         return;
       case 1:
-        MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "", ":");
+        MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
         break;
       default:
         MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numResults), "ies", ":");
@@ -158,13 +158,37 @@ public class OperatorManagementSystem {
 
     String activityId = String.format("%s-%03d", operatorId, (this.activityDatabase.search(operatorId).size() + 1));
 
-    this.activityDatabase.addEntry(new Activity(activityName, type, operatorId, activityId));
+    this.activityDatabase.addEntry(new Activity(activityName, type, operatorId, activityId, Location.fromString(currentOperator.getLocationEn())));
     MessageCli.ACTIVITY_CREATED.printMessage(activityName, activityId, type.toString(), currentOperator.getName());
 
   }
 
   public void searchActivities(String keyword) {
     // TODO implement
+    keyword = keyword.strip();
+
+    ArrayList<Activity> activities = this.activityDatabase.search(keyword);
+    if (activities.isEmpty()) {
+      System.out.println("There are no matching activities found.");
+    }
+    int numResults = activities.size();
+
+    // Logic for outputting number of results found
+    switch (numResults) {
+      case 0:
+        System.out.println("There are no matching activities found.");
+        return;
+      case 1:
+        MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+        break;
+      default:
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numResults), "ies", ":");
+        break;
+    }
+
+    for (Activity activity : activities) {
+      MessageCli.ACTIVITY_ENTRY.printMessage(activity.getName(), activity.getActivityId(), activity.getType().toString(),operatorDatabase.fetchOperatorFromId(activity.getOperatorId()).getName());
+    }
   }
 
   public void addPublicReview(String activityId, String[] options) {
