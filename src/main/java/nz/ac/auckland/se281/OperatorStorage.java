@@ -2,16 +2,16 @@ package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
 
-public class OperatorStorage<T> extends Storage<T>{
+public class OperatorStorage<T extends Operator> extends Storage<T>{
     public OperatorStorage() {
         super();
     }
 
-    public ArrayList<Operator> searchOperator(String keyword) {
-    ArrayList<Operator> results = new ArrayList<Operator>();
+    @Override
+    public ArrayList<T> search(String keyword) {
+    ArrayList<T> results = new ArrayList<>();
     // Search operators with matches
-    for (Object obj : this.database) {
-      Operator operator = (Operator) obj;
+    for (T operator : this.database) {
       if (operator.getOperatorMatch(keyword) != null) {
         results.add(operator);
       }

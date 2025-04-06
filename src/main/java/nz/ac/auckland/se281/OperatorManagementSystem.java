@@ -17,7 +17,7 @@ public class OperatorManagementSystem {
   public void searchOperators(String keyword) {
     keyword = keyword.strip();
 
-    ArrayList<Operator> results = this.operatorDatabase.searchOperator(keyword);
+    ArrayList<Operator> results = this.operatorDatabase.search(keyword);
     int numResults = results.size();
 
     // Logic for outputting number of results found
@@ -59,7 +59,7 @@ public class OperatorManagementSystem {
 
     // Search the operatorDatabase for location, and if there is an entry with same name, reject
     ArrayList<Operator> duplicateEntry =
-        this.operatorDatabase.searchOperator(Location.fromString(location).getNameEnglish());
+        this.operatorDatabase.search(Location.fromString(location).getNameEnglish());
 
     for (Operator entry : duplicateEntry) {
       if (entry.getName().equals(operatorName)) {
@@ -81,7 +81,7 @@ public class OperatorManagementSystem {
     }
 
     // Create operator id
-    id = this.operatorDatabase.searchOperator(location).size() + 1;
+    id = this.operatorDatabase.search(location).size() + 1;
     operatorId =
         String.format(
             "%s-%s-%03d",
