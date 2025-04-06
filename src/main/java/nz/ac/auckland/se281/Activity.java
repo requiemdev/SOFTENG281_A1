@@ -1,6 +1,5 @@
 package nz.ac.auckland.se281;
 
-
 import nz.ac.auckland.se281.Types.ActivityType;
 
 public class Activity {

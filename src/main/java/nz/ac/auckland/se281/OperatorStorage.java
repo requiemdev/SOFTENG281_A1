@@ -36,4 +36,4 @@ public class OperatorStorage<T extends Operator> extends Storage<T> {
     }
     return null;
   }
- }
+}

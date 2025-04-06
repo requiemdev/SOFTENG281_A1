@@ -1,8 +1,8 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
-import nz.ac.auckland.se281.Types.Location;
 import nz.ac.auckland.se281.Types.ActivityType;
+import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
@@ -133,9 +133,12 @@ public class OperatorManagementSystem {
     }
 
     for (Activity activity : activities) {
-      MessageCli.ACTIVITY_ENTRY.printMessage(activity.getName(), activity.getActivityId(), activity.getType().toString(),operatorDatabase.fetchOperatorFromId(operatorId).getName());
+      MessageCli.ACTIVITY_ENTRY.printMessage(
+          activity.getName(),
+          activity.getActivityId(),
+          activity.getType().toString(),
+          operatorDatabase.fetchOperatorFromId(operatorId).getName());
     }
-      
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
@@ -156,11 +159,19 @@ public class OperatorManagementSystem {
 
     ActivityType type = Types.ActivityType.fromString(activityType.toLowerCase());
 
-    String activityId = String.format("%s-%03d", operatorId, (this.activityDatabase.searchOperatorId(operatorId).size() + 1));
+    String activityId =
+        String.format(
+            "%s-%03d", operatorId, (this.activityDatabase.searchOperatorId(operatorId).size() + 1));
 
-    this.activityDatabase.addEntry(new Activity(activityName, type, operatorId, activityId, Location.fromString(currentOperator.getLocationEn())));
-    MessageCli.ACTIVITY_CREATED.printMessage(activityName, activityId, type.toString(), currentOperator.getName());
-
+    this.activityDatabase.addEntry(
+        new Activity(
+            activityName,
+            type,
+            operatorId,
+            activityId,
+            Location.fromString(currentOperator.getLocationEn())));
+    MessageCli.ACTIVITY_CREATED.printMessage(
+        activityName, activityId, type.toString(), currentOperator.getName());
   }
 
   public void searchActivities(String keyword) {
@@ -187,7 +198,11 @@ public class OperatorManagementSystem {
     }
 
     for (Activity activity : activities) {
-      MessageCli.ACTIVITY_ENTRY.printMessage(activity.getName(), activity.getActivityId(), activity.getType().toString(),operatorDatabase.fetchOperatorFromId(activity.getOperatorId()).getName());
+      MessageCli.ACTIVITY_ENTRY.printMessage(
+          activity.getName(),
+          activity.getActivityId(),
+          activity.getType().toString(),
+          operatorDatabase.fetchOperatorFromId(activity.getOperatorId()).getName());
     }
   }
 

@@ -1,6 +1,5 @@
 package nz.ac.auckland.se281;
 
-
 public class Operator {
   // Initialise the Operator class
   private String name;
@@ -38,7 +37,6 @@ public class Operator {
     return null;
   }
 
-
   // Methods to retrieve private fields
 
   public String getName() {
@@ -56,5 +54,4 @@ public class Operator {
   public String getLocationTeReo() {
     return this.locationTeReo;
   }
-
 }
