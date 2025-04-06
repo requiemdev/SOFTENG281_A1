@@ -1,6 +1,8 @@
-package nz.ac.auckland.se281;
+package nz.ac.auckland.se281.Activities;
 
+import nz.ac.auckland.se281.Types;
 import nz.ac.auckland.se281.Types.ActivityType;
+import nz.ac.auckland.se281.Types.Location;
 
 public class Activity {
   private String activityName;

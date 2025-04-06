@@ -1,6 +1,11 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
+
+import nz.ac.auckland.se281.Activities.Activity;
+import nz.ac.auckland.se281.Activities.ActivityStorage;
+import nz.ac.auckland.se281.Operators.Operator;
+import nz.ac.auckland.se281.Operators.OperatorStorage;
 import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
 

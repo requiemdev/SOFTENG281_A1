@@ -1,6 +1,8 @@
-package nz.ac.auckland.se281;
+package nz.ac.auckland.se281.Activities;
 
 import java.util.ArrayList;
+
+import nz.ac.auckland.se281.Storage;
 
 public class ActivityStorage<T extends Activity> extends Storage<T> {
   public ActivityStorage() {
