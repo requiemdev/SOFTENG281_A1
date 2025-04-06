@@ -128,8 +128,12 @@ public class OperatorManagementSystem {
         MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "", ":");
         break;
       default:
-        MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numResults), "s", ":");
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numResults), "ies", ":");
         break;
+    }
+
+    for (Activity activity : activities) {
+      MessageCli.ACTIVITY_ENTRY.printMessage(activity.getName(), activity.getActivityId(), activity.getType().toString(),operatorDatabase.fetchOperatorFromId(operatorId).getName());
     }
       
   }
@@ -152,8 +156,10 @@ public class OperatorManagementSystem {
 
     ActivityType type = Types.ActivityType.fromString(activityType.toLowerCase());
 
-    this.activityDatabase.addEntry(new Activity(activityName, type, operatorId));
-    MessageCli.ACTIVITY_CREATED.printMessage(activityName, (String.format("%s-%03d", operatorId, (this.activityDatabase.search(operatorId).size()))), type.toString(), currentOperator.getName());
+    String activityId = String.format("%s-%03d", operatorId, (this.activityDatabase.search(operatorId).size() + 1));
+
+    this.activityDatabase.addEntry(new Activity(activityName, type, operatorId, activityId));
+    MessageCli.ACTIVITY_CREATED.printMessage(activityName, activityId, type.toString(), currentOperator.getName());
 
   }
 
