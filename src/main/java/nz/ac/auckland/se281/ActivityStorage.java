@@ -19,6 +19,7 @@ public class ActivityStorage<T extends Activity> extends Storage<T> {
     return results;
   }
 
+  // Specialised operator id search, util function for no clashes
   public ArrayList<T> searchOperatorId(String operatorId) {
     ArrayList<T> results = new ArrayList<>();
     // Search operators with matches

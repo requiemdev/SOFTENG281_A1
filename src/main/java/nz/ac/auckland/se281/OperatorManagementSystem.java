@@ -132,6 +132,7 @@ public class OperatorManagementSystem {
         break;
     }
 
+    // Iterate through found activities and print
     for (Activity activity : activities) {
       MessageCli.ACTIVITY_ENTRY.printMessage(
           activity.getName(),
@@ -142,8 +143,10 @@ public class OperatorManagementSystem {
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
-    // TODO implement
+
+
     activityName = activityName.strip();
+    // Check for length issue
     if (activityName.length() < 3) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
       return;
@@ -155,6 +158,7 @@ public class OperatorManagementSystem {
       return;
     }
 
+    // Fetch the current operator for creating activity
     Operator currentOperator = this.operatorDatabase.fetchOperatorFromId(operatorId);
 
     ActivityType type = Types.ActivityType.fromString(activityType.toLowerCase());
@@ -163,6 +167,7 @@ public class OperatorManagementSystem {
         String.format(
             "%s-%03d", operatorId, (this.activityDatabase.searchOperatorId(operatorId).size() + 1));
 
+    // Create entry
     this.activityDatabase.addEntry(
         new Activity(
             activityName,
@@ -175,7 +180,6 @@ public class OperatorManagementSystem {
   }
 
   public void searchActivities(String keyword) {
-    // TODO implement
     keyword = keyword.strip();
 
     ArrayList<Activity> activities = this.activityDatabase.search(keyword);
@@ -197,6 +201,7 @@ public class OperatorManagementSystem {
         break;
     }
 
+    //Print each found activity
     for (Activity activity : activities) {
       MessageCli.ACTIVITY_ENTRY.printMessage(
           activity.getName(),
