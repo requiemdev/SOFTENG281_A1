@@ -229,10 +229,15 @@ public class OperatorManagementSystem<T extends Review> {
     }
 
     Activity currentActivity = this.activityDatabase.fetchActivityFromId(activityId);
+    String reviewId =
+        String.format(
+            "%s-R%d", activityId, (this.reviewDatabase.searchActivityId(activityId).size() + 1));
 
     this.reviewDatabase.addEntry(new PublicReview(options[0], Integer.parseInt(options[2]), options[3], activityId, options[1]));
+
     
-    MessageCli.ACTIVITY_CREATED.printMessage("Public", (activityId + "-001"), currentActivity.getName() );
+    
+    MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, currentActivity.getName());
 
 
   }
