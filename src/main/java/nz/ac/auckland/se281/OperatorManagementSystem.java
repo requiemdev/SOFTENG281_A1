@@ -6,19 +6,24 @@ import nz.ac.auckland.se281.Activities.Activity;
 import nz.ac.auckland.se281.Activities.ActivityStorage;
 import nz.ac.auckland.se281.Operators.Operator;
 import nz.ac.auckland.se281.Operators.OperatorStorage;
+import nz.ac.auckland.se281.Reviews.PublicReview;
+import nz.ac.auckland.se281.Reviews.Review;
+import nz.ac.auckland.se281.Reviews.ReviewStorage;
 import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
 
-public class OperatorManagementSystem {
+public class OperatorManagementSystem<T extends Review> {
 
   private OperatorStorage<Operator> operatorDatabase;
   private ActivityStorage<Activity> activityDatabase;
+  private ReviewStorage<Review> reviewDatabase;
 
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {
     // Initialise the operatorDatabase
     this.operatorDatabase = new OperatorStorage<>();
     this.activityDatabase = new ActivityStorage<>();
+    this.reviewDatabase = new ReviewStorage<>();
   }
 
   public void searchOperators(String keyword) {
@@ -217,7 +222,19 @@ public class OperatorManagementSystem {
   }
 
   public void addPublicReview(String activityId, String[] options) {
-    // TODO implement
+    // Find if activityId exists first
+    if (this.activityDatabase.doesActivityExist(activityId) == false) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+      return;
+    }
+
+    Activity currentActivity = this.activityDatabase.fetchActivityFromId(activityId);
+
+    this.reviewDatabase.addEntry(new PublicReview(options[0], Integer.parseInt(options[2]), options[3], activityId, options[1]));
+    
+    MessageCli.ACTIVITY_CREATED.printMessage("Public", (activityId + "-001"), currentActivity.getName() );
+
+
   }
 
   public void addPrivateReview(String activityId, String[] options) {

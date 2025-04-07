@@ -1,11 +1,14 @@
 package nz.ac.auckland.se281.Reviews;
 
+import nz.ac.auckland.se281.Activities.Activity;
+
 public abstract class Review {
     protected String name;
     protected int rating;
     protected String comment;
+    protected String activityId;
 
-    public Review(String name, int rating, String comment) {
+    public Review(String name, int rating, String comment, String activityId) {
 
         // Rating min and max logic
         if (rating < 0) {
@@ -17,6 +20,16 @@ public abstract class Review {
         this.name = name;
         this.rating = rating;
         this.comment = comment;
+        this.activityId = activityId;
+    }
+
+    //Match activities with only operator id for util functions
+    public Review getReviewFromActivityId(String activityId) {
+        activityId = activityId.strip().toLowerCase();
+        if (this.activityId.toLowerCase().contains(activityId)) {
+        return this;
+     }
+        return null;
     }
 
 

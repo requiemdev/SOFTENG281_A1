@@ -4,8 +4,8 @@ public class PrivateReview extends Review {
     
     private String email;
 
-    public PrivateReview(String name, int rating, String comment, String email) {
-        super(name, rating, comment);
+    public PrivateReview(String name, int rating, String comment, String activityId, String email) {
+        super(name, rating, comment, activityId);
         this.email = email;
     }
     

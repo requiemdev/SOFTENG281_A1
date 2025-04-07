@@ -32,4 +32,25 @@ public class ActivityStorage<T extends Activity> extends Storage<T> {
     }
     return results;
   }
+
+  public boolean doesActivityExist(String activityId) {
+    for (T activity : this.database) {
+      if (activity.getActivityId().equals(activityId)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public Activity fetchActivityFromId(String activityId) {
+    for (T activity : this.database) {
+      if (activity.getActivityId().equals(activityId)) {
+        return activity;
+      }
+    }
+    return null;
+  }
+
+  
+
 }

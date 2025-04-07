@@ -2,7 +2,6 @@ package nz.ac.auckland.se281.Activities;
 
 import nz.ac.auckland.se281.Types;
 import nz.ac.auckland.se281.Types.ActivityType;
-import nz.ac.auckland.se281.Types.Location;
 
 public class Activity {
   private String activityName;
@@ -27,8 +26,7 @@ public class Activity {
   // Match activities for the search activities function
   public Activity getActivityMatch(String keyword) {
     keyword = keyword.strip().toLowerCase();
-    if (this.operatorId.toLowerCase().contains(keyword)
-        || this.activityName.toLowerCase().contains(keyword)
+    if (this.activityName.toLowerCase().contains(keyword)
         || this.location.toString().toLowerCase().contains(keyword)
         || this.type.toString().toLowerCase().contains(keyword)
         || keyword.equals("*")) {

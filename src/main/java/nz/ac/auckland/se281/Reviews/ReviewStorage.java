@@ -13,5 +13,16 @@ public class ReviewStorage<T extends Review> extends Storage<T> {
     public ArrayList<T> search(String keyword) {
         throw new UnsupportedOperationException("Unimplemented method 'search'");
     }
+
+    public ArrayList<T> searchActivityId(String activityId) {
+        ArrayList<T> results = new ArrayList<>();
+        // Search operators with matches
+        for (T activity : this.database) {
+          if (activity.getReviewFromActivityId(activityId) != null) {
+            results.add(activity);
+          }
+        }
+        return results;
+      }
     
 }
