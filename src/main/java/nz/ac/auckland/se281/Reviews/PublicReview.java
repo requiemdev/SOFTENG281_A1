@@ -4,7 +4,7 @@ public class PublicReview extends Review {
     private boolean keepAnonymous;
 
     public PublicReview(String name, int rating, String comment, String activityId, String keepAnonymous) {
-        super(name, rating, comment, activityId);
+        super(name, rating, comment, activityId, "Public");
 
         switch (keepAnonymous) {
             case "y":
