@@ -124,9 +124,6 @@ public class OperatorManagementSystem<T extends Review> {
     }
 
     ArrayList<Activity> activities = this.activityDatabase.searchOperatorId(operatorId);
-    if (activities.isEmpty()) {
-      System.out.println("There are no matching activities found.");
-    }
     int numResults = activities.size();
 
     // Logic for outputting number of results found
@@ -231,7 +228,7 @@ public class OperatorManagementSystem<T extends Review> {
     Activity currentActivity = this.activityDatabase.fetchActivityFromId(activityId);
     String reviewId =
         String.format(
-            "%s-R%d", activityId, (this.reviewDatabase.searchActivityId(activityId).size() + 1));
+            "%s-R%d", activityId, (this.reviewDatabase.searchReviewId(activityId).size() + 1));
 
     this.reviewDatabase.addEntry(new PublicReview(options[0], Integer.parseInt(options[2]), options[3], activityId, options[1]));    
     MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, currentActivity.getName());
@@ -247,7 +244,36 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void displayReviews(String activityId) {
-    // TODO implement
+    // Find if activityId exists first
+    if (this.activityDatabase.doesActivityExist(activityId) == false) {
+      MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
+      return;
+    }
+
+    ArrayList<Review> reviews = this.reviewDatabase.searchActivityId(activityId);
+    int numResults = reviews.size();
+
+    String activityName = this.activityDatabase.fetchActivityFromId(activityId).getName();
+    // Logic for outputting number of results found
+    switch (numResults) {
+      case 0:
+        System.out.println("There are no reviews for activity '" + activityName + "'.");
+        return;
+      case 1:
+        MessageCli.REVIEWS_FOUND.printMessage("is", "1", activityName);
+        break;
+      default:
+        MessageCli.REVIEWS_FOUND.printMessage("are", String.valueOf(numResults), activityName);
+        break;
+    }
+
+    // Iterate through found reviews and print
+    for (Review review : reviews) {
+      
+    }
+
+
+
   }
 
   public void endorseReview(String reviewId) {

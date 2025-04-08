@@ -11,15 +11,28 @@ public class ReviewStorage<T extends Review> extends Storage<T> {
 
     @Override
     public ArrayList<T> search(String keyword) {
-        throw new UnsupportedOperationException("Unimplemented method 'search'");
+      return new ArrayList<>();
     }
 
-    public ArrayList<T> searchActivityId(String activityId) {
+    // Specialised activity id search, util function for no clashes
+  public ArrayList<T> searchActivityId(String activityId) {
+    ArrayList<T> results = new ArrayList<>();
+    // Search operators with matches
+    for (T review : this.database) {
+      if (review.getReviewFromActivityId(activityId) != null) {
+        results.add(review);
+      }
+    }
+    return results;
+  }
+
+
+    public ArrayList<T> searchReviewId(String reviewId) {
         ArrayList<T> results = new ArrayList<>();
         // Search operators with matches
-        for (T activity : this.database) {
-          if (activity.getReviewFromActivityId(activityId) != null) {
-            results.add(activity);
+        for (T review : this.database) {
+          if (review.getReviewFromActivityId(reviewId) != null) {
+            results.add(review);
           }
         }
         return results;
