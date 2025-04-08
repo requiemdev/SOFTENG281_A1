@@ -1,8 +1,10 @@
 package nz.ac.auckland.se281.Reviews;
 
+import java.util.ArrayList;
+
 public class ExpertReview extends Review {
     private boolean wouldRecommend;
-    private String image;
+    private ArrayList<String> images;
     private boolean hasImage;
 
     public ExpertReview(String name, int rating, String comment, String activityId, String reviewId, String wouldRecommend) {
@@ -18,7 +20,7 @@ public class ExpertReview extends Review {
                 this.wouldRecommend = true;
                 break;
         }
-        this.image = "";
+        this.images = new ArrayList<String>();
         this.hasImage = false;
     }
 
@@ -27,12 +29,20 @@ public class ExpertReview extends Review {
     }
 
     public void uploadImage(String image) {
-        this.image = image;
+        this.images.add(image);
         this.hasImage = true;
     }
 
     public String getImage() {
-        return this.image;
+        StringBuilder imageOutput = new StringBuilder();
+        for (int i = 0; i < this.images.size(); i++) {
+            imageOutput.append(this.images.get(i));
+            if (i < this.images.size() - 1) {
+                imageOutput.append(",");
+            }
+        }
+
+        return imageOutput.toString();
     }
 
     public boolean getRecommendation() {
