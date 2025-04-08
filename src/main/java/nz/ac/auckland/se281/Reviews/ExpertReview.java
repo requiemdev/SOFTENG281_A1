@@ -3,8 +3,8 @@ package nz.ac.auckland.se281.Reviews;
 public class ExpertReview extends Review {
     private boolean wouldRecommend;
 
-    public ExpertReview(String name, int rating, String comment, String activityId, String wouldRecommend) {
-        super(name, rating, comment, activityId, "Expert");
+    public ExpertReview(String name, int rating, String comment, String activityId, String reviewId, String wouldRecommend) {
+        super(name, rating, comment, activityId, reviewId,"Expert");
         switch (wouldRecommend) {
             case "y":
                 this.wouldRecommend = true;

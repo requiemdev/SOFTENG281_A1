@@ -232,7 +232,7 @@ public class OperatorManagementSystem<T extends Review> {
         String.format(
             "%s-R%d", activityId, (this.reviewDatabase.searchActivityId(activityId).size() + 1));
 
-    this.reviewDatabase.addEntry(new PublicReview(options[0], Integer.parseInt(options[2]), options[3], activityId, options[1]));    
+    this.reviewDatabase.addEntry(new PublicReview(options[0], Integer.parseInt(options[2]), options[3], activityId, reviewId, options[1]));    
     MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, currentActivity.getName());
 
   }
@@ -250,7 +250,7 @@ public class OperatorManagementSystem<T extends Review> {
         String.format(
             "%s-R%d", activityId, (this.reviewDatabase.searchActivityId(activityId).size() + 1));
 
-    this.reviewDatabase.addEntry(new PrivateReview(options[0], Integer.parseInt(options[2]), options[3], activityId, options[1], options[4]));    
+    this.reviewDatabase.addEntry(new PrivateReview(options[0], Integer.parseInt(options[2]), options[3], activityId, reviewId, options[1], options[4]));    
     MessageCli.REVIEW_ADDED.printMessage("Private", reviewId, currentActivity.getName());
 
     
@@ -269,7 +269,7 @@ public class OperatorManagementSystem<T extends Review> {
         String.format(
             "%s-R%d", activityId, (this.reviewDatabase.searchActivityId(activityId).size() + 1));
 
-    this.reviewDatabase.addEntry(new ExpertReview(options[0], Integer.parseInt(options[1]), options[2], activityId, options[3]));    
+    this.reviewDatabase.addEntry(new ExpertReview(options[0], Integer.parseInt(options[1]), options[2], activityId, reviewId, options[3]));    
     MessageCli.REVIEW_ADDED.printMessage("Expert", reviewId, currentActivity.getName());
 
       }
@@ -300,6 +300,13 @@ public class OperatorManagementSystem<T extends Review> {
 
     // Iterate through found reviews and print
     for (Review review : reviews) {
+
+      switch (review.getType()) {
+        case "Public":
+          MessageCli.REVIEW_ENTRY_HEADER.printMessage(String.valueOf(review.getRating()), "5", "Public", review.getReviewId(), review.getName());
+          System.out.println(String.format("\"%s\"", review.getComment()));
+          break;
+      }
       
     }
 

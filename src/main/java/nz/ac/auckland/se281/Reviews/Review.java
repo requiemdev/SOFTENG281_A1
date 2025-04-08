@@ -7,8 +7,9 @@ public abstract class Review {
     protected String comment;
     protected String activityId;
     protected String type;
+    protected String reviewId;
 
-    public Review(String name, int rating, String comment, String activityId, String type) {
+    public Review(String name, int rating, String comment, String activityId, String reviewId, String type) {
 
         // Rating min and max logic
         if (rating < 0) {
@@ -21,13 +22,11 @@ public abstract class Review {
         this.rating = rating;
         this.comment = comment;
         this.activityId = activityId;
+        this.reviewId = reviewId;
         this.type = type;
     }
 
-    public String getType() {
-        return this.type;
-    }
-
+    
     //Match activities with only operator id for util functions
     public Review getReviewFromActivityId(String activityId) {
         activityId = activityId.strip().toLowerCase();
@@ -49,6 +48,14 @@ public abstract class Review {
 
     public String getComment() {
         return comment;
+    }
+
+    public String getType() {
+        return this.type;
+    }
+
+    public String getReviewId() {
+        return this.reviewId;
     }
     
 }

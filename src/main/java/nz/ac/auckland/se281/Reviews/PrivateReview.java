@@ -5,8 +5,8 @@ public class PrivateReview extends Review {
     private String email;
     private boolean followUp;
 
-    public PrivateReview(String name, int rating, String comment, String activityId, String email, String followUp) {
-        super(name, rating, comment, activityId, "Private");
+    public PrivateReview(String name, int rating, String comment, String activityId, String reviewId, String email, String followUp) {
+        super(name, rating, comment, activityId, reviewId, "Private");
         this.email = email;
 
         switch (followUp) {
