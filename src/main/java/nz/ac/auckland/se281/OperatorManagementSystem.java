@@ -380,6 +380,7 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void endorseReview(String reviewId) {
+    // Check if the review exists
     if (this.reviewDatabase.doesReviewExist(reviewId) == false) {
       MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
       return;
@@ -387,22 +388,26 @@ public class OperatorManagementSystem<T extends Review> {
 
     Review currentReview = this.reviewDatabase.getReviewFromId(reviewId);
 
+    // Check if the review type is public, reject if not
     if (!currentReview.getType().equals("Public")) {
       MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
       return;
     }
 
+    // Cast and set endorsement if valid
     ((PublicReview) currentReview).setEndorsed();
     MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
   }
 
   public void resolveReview(String reviewId, String response) {
+    // Check if review exists
     if (this.reviewDatabase.doesReviewExist(reviewId) == false) {
       MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
       return;
     }
 
     Review currentReview = this.reviewDatabase.getReviewFromId(reviewId);
+    // Check if review is private, reject if not
     if (!currentReview.getType().equals("Private")) {
       MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
       return;
@@ -420,12 +425,14 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
+    // Check if review exists
     if (this.reviewDatabase.doesReviewExist(reviewId) == false) {
       MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
       return;
     }
 
     Review currentReview = this.reviewDatabase.getReviewFromId(reviewId);
+    // Reject if its not expert review
     if (!currentReview.getType().equals("Expert")) {
       MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
       return;
@@ -436,30 +443,31 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void displayTopActivities() {
+    // Iterate through all the locations
     for (Location location : Location.values()) {
       boolean isEmpty = true;
       String topName = null;
       float topAverage = 0;
 
       // Hashmap to store each activity, and an integer array to store total and count
-      HashMap<String, int[]> ReviewMap = new HashMap<>();
+      HashMap<String, int[]> reviewMap = new HashMap<>();
       for (Review review : this.reviewDatabase.getDatabase()) {
         Activity activity = this.activityDatabase.fetchActivityFromId(review.getActivityId());
         if (activity.getLocation() == location) {
           isEmpty = false;
           String activityName = activity.getName();
           // Create a key-value pair for the activity if it doesn't already exist
-          ReviewMap.putIfAbsent(activityName, new int[2]);
+          reviewMap.putIfAbsent(activityName, new int[2]);
 
           // Value[0] stores the total rating, value[1] stores count
-          ReviewMap.get(activityName)[0] += review.getRating();
-          ReviewMap.get(activityName)[1]++;
+          reviewMap.get(activityName)[0] += review.getRating();
+          reviewMap.get(activityName)[1]++;
         }
       }
 
       // Iterate through the hashmap, finding the activity with the largest average
-      for (String key : ReviewMap.keySet()) {
-        float average = (float) (ReviewMap.get(key)[0] / ReviewMap.get(key)[1]);
+      for (String key : reviewMap.keySet()) {
+        float average = (float) (reviewMap.get(key)[0] / reviewMap.get(key)[1]);
 
         if (average > topAverage) {
           topAverage = average;
@@ -467,6 +475,7 @@ public class OperatorManagementSystem<T extends Review> {
         }
       }
 
+      // If there are no entries, return no reviews message
       if (isEmpty) {
         MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.toString());
         continue;

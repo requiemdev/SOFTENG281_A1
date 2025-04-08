@@ -10,6 +10,7 @@ public class Activity {
   private String activityId;
   private Types.Location location;
 
+  // Initialise class
   public Activity(
       String activityName,
       ActivityType type,
@@ -23,7 +24,7 @@ public class Activity {
     this.location = location;
   }
 
-  // Match activities for the search activities function
+  // Match activities for the search activities function and return the found activity
   public Activity getActivityMatch(String keyword) {
     keyword = keyword.strip().toLowerCase();
     if (this.activityName.toLowerCase().contains(keyword)
@@ -35,7 +36,7 @@ public class Activity {
     return null;
   }
 
-  // Match activities with only operator id for util functions
+  // Find and return the activity with the specific operator
   public Activity getActivityMatchOperatorId(String keyword) {
     keyword = keyword.strip().toLowerCase();
     if (this.operatorId.toLowerCase().contains(keyword)) {
