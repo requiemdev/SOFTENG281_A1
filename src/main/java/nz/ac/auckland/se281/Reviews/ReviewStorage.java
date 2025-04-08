@@ -26,6 +26,24 @@ public class ReviewStorage<T extends Review> extends Storage<T> {
     return results;
   }
 
+  public boolean doesReviewExist(String reviewId) {
+    for (Review review : this.database) {
+      if (review.getReviewId().equals(reviewId)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public Review getReviewFromId(String reviewId) {
+    for (Review review : this.database) {
+      if (review.getReviewId().equals(reviewId)) {
+        return review;
+      }
+    }
+    return null;
+  }
+
 
     public ArrayList<T> searchReviewId(String reviewId) {
         ArrayList<T> results = new ArrayList<>();

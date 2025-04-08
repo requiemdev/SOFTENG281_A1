@@ -305,6 +305,11 @@ public class OperatorManagementSystem<T extends Review> {
         case "Public":
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(String.valueOf(review.getRating()), "5", "Public", review.getReviewId(), review.getName());
           System.out.println(String.format("\"%s\"", review.getComment()));
+
+          if ( ((PublicReview) review).getEndorsedStatus() ){
+            System.out.println("Endorsed by admin.");
+          }
+
           break;
         case "Private":
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(String.valueOf(review.getRating()), "5", "Private", review.getReviewId(), review.getName());
@@ -342,7 +347,20 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void endorseReview(String reviewId) {
-    // TODO implement
+    if (this.reviewDatabase.doesReviewExist(reviewId) == false) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+
+    Review currentReview = this.reviewDatabase.getReviewFromId(reviewId);
+
+    if (!currentReview.getType().equals("Public")) {
+      MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+      return;
+    }
+
+    ((PublicReview) currentReview).setEndorsed();
+    MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
   }
 
   public void resolveReview(String reviewId, String response) {
