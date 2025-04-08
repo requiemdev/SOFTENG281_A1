@@ -326,7 +326,7 @@ public class OperatorManagementSystem<T extends Review> {
             break;
           }
 
-          System.out.println("Yet to implement resolved message");
+          System.out.println(String.format("Resolved: \"%s\"", ((PrivateReview) review).getFollowUpMessage()));
 
           break;
         case "Expert":
@@ -364,7 +364,27 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void resolveReview(String reviewId, String response) {
-    // TODO implement
+    if (this.reviewDatabase.doesReviewExist(reviewId) == false) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+
+    Review currentReview = this.reviewDatabase.getReviewFromId(reviewId);
+    if (!currentReview.getType().equals("Private")) {
+      MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+      return;
+    }  
+
+    // Do not resolve if follow up not required
+    if (((PrivateReview) currentReview).getFollowUpStatus() == false) {
+      System.out.println(String.format("Review not resolved: '%s' is not requested for a follow up.", reviewId));
+      return;
+    }
+
+    ((PrivateReview) currentReview).followUp(response);
+    MessageCli.REVIEW_RESOLVED.printMessage(reviewId);
+
+    
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {

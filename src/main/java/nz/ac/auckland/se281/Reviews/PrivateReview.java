@@ -5,6 +5,7 @@ public class PrivateReview extends Review {
     private String email;
     private boolean followUp;
     private boolean resolved;
+    private String followUpMessage;
 
     public PrivateReview(String name, int rating, String comment, String activityId, String reviewId, String email, String followUp) {
         super(name, rating, comment, activityId, reviewId, "Private");
@@ -23,14 +24,25 @@ public class PrivateReview extends Review {
         }
 
         this.resolved = false;
+        this.followUpMessage = "";
     }
 
+    public void followUp(String followUpMessage) {
+        this.followUpMessage = followUpMessage;
+        this.resolved = true;
+    }
+
+    // Getter methods
     public boolean getResolvedStatus() {
         return this.resolved;
     }
 
     public boolean getFollowUpStatus() {
         return this.followUp;
+    }
+
+    public String getFollowUpMessage() {
+        return this.followUpMessage;
     }
     
 }
