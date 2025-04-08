@@ -306,6 +306,25 @@ public class OperatorManagementSystem<T extends Review> {
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(String.valueOf(review.getRating()), "5", "Public", review.getReviewId(), review.getName());
           System.out.println(String.format("\"%s\"", review.getComment()));
           break;
+        case "Private":
+          MessageCli.REVIEW_ENTRY_HEADER.printMessage(String.valueOf(review.getRating()), "5", "Private", review.getReviewId(), review.getName());
+          System.out.println(String.format("\"%s\"", review.getComment()));
+
+          // Cast private review class onto the review, to access the functions
+          if (((PrivateReview) review).getFollowUpStatus() == false) {
+            System.out.println("Resolved: \"-\"");
+            break;
+          }
+
+          if ( (((PrivateReview) review).getFollowUpStatus() == true) && (((PrivateReview) review).getResolvedStatus() == false)) {
+            System.out.println("Need to email 'felicia@email.com' for follow-up.");
+            break;
+          }
+
+          System.out.println("Yet to implement resolved message");
+
+          break;
+
       }
       
     }
