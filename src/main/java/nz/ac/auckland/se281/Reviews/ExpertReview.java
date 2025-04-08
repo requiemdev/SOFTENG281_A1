@@ -1,9 +1,21 @@
 package nz.ac.auckland.se281.Reviews;
 
 public class ExpertReview extends Review {
+    private boolean wouldRecommend;
 
-    public ExpertReview(String name, int rating, String comment, String activityId) {
+    public ExpertReview(String name, int rating, String comment, String activityId, String wouldRecommend) {
         super(name, rating, comment, activityId, "Expert");
+        switch (wouldRecommend) {
+            case "y":
+                this.wouldRecommend = true;
+                break;
+            case "n":
+                this.wouldRecommend = false;
+                break;
+            default:
+                this.wouldRecommend = true;
+                break;
+        }
     }
     
     

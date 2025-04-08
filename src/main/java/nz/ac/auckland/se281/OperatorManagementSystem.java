@@ -6,6 +6,8 @@ import nz.ac.auckland.se281.Activities.Activity;
 import nz.ac.auckland.se281.Activities.ActivityStorage;
 import nz.ac.auckland.se281.Operators.Operator;
 import nz.ac.auckland.se281.Operators.OperatorStorage;
+import nz.ac.auckland.se281.Reviews.ExpertReview;
+import nz.ac.auckland.se281.Reviews.PrivateReview;
 import nz.ac.auckland.se281.Reviews.PublicReview;
 import nz.ac.auckland.se281.Reviews.Review;
 import nz.ac.auckland.se281.Reviews.ReviewStorage;
@@ -228,7 +230,7 @@ public class OperatorManagementSystem<T extends Review> {
     Activity currentActivity = this.activityDatabase.fetchActivityFromId(activityId);
     String reviewId =
         String.format(
-            "%s-R%d", activityId, (this.reviewDatabase.searchReviewId(activityId).size() + 1));
+            "%s-R%d", activityId, (this.reviewDatabase.searchActivityId(activityId).size() + 1));
 
     this.reviewDatabase.addEntry(new PublicReview(options[0], Integer.parseInt(options[2]), options[3], activityId, options[1]));    
     MessageCli.REVIEW_ADDED.printMessage("Public", reviewId, currentActivity.getName());
@@ -236,12 +238,41 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void addPrivateReview(String activityId, String[] options) {
-    // TODO implement
+    // Find if activityId exists first
+    if (this.activityDatabase.doesActivityExist(activityId) == false) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+      return;
+    }
+
+    Activity currentActivity = this.activityDatabase.fetchActivityFromId(activityId);
+
+    String reviewId =
+        String.format(
+            "%s-R%d", activityId, (this.reviewDatabase.searchActivityId(activityId).size() + 1));
+
+    this.reviewDatabase.addEntry(new PrivateReview(options[0], Integer.parseInt(options[2]), options[3], activityId, options[1], options[4]));    
+    MessageCli.REVIEW_ADDED.printMessage("Private", reviewId, currentActivity.getName());
+
+    
   }
 
   public void addExpertReview(String activityId, String[] options) {
-    // TODO implement
-  }
+// Find if activityId exists first
+    if (this.activityDatabase.doesActivityExist(activityId) == false) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+      return;
+    }
+
+    Activity currentActivity = this.activityDatabase.fetchActivityFromId(activityId);
+
+    String reviewId =
+        String.format(
+            "%s-R%d", activityId, (this.reviewDatabase.searchActivityId(activityId).size() + 1));
+
+    this.reviewDatabase.addEntry(new ExpertReview(options[0], Integer.parseInt(options[1]), options[2], activityId, options[3]));    
+    MessageCli.REVIEW_ADDED.printMessage("Expert", reviewId, currentActivity.getName());
+
+      }
 
   public void displayReviews(String activityId) {
     // Find if activityId exists first
@@ -260,10 +291,10 @@ public class OperatorManagementSystem<T extends Review> {
         System.out.println("There are no reviews for activity '" + activityName + "'.");
         return;
       case 1:
-        MessageCli.REVIEWS_FOUND.printMessage("is", "1", activityName);
+        MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", activityName);
         break;
       default:
-        MessageCli.REVIEWS_FOUND.printMessage("are", String.valueOf(numResults), activityName);
+        MessageCli.REVIEWS_FOUND.printMessage("are", String.valueOf(numResults), "s", activityName);
         break;
     }
 
