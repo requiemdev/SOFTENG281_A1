@@ -17,6 +17,10 @@ public class ExpertReview extends Review {
                 break;
         }
     }
+
+    public boolean getRecommendation() {
+        return this.wouldRecommend;
+    }
     
     
 }

@@ -324,6 +324,14 @@ public class OperatorManagementSystem<T extends Review> {
           System.out.println("Yet to implement resolved message");
 
           break;
+        case "Expert":
+          MessageCli.REVIEW_ENTRY_HEADER.printMessage(String.valueOf(review.getRating()), "5", "Expert", review.getReviewId(), review.getName());
+          System.out.println(String.format("\"%s\"", review.getComment()));
+
+          if ( ((ExpertReview) review).getRecommendation() ){
+            System.out.println("Recommended by experts.");
+          }
+          break;
 
       }
       
