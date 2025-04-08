@@ -3,6 +3,7 @@ package nz.ac.auckland.se281.Reviews;
 import java.util.ArrayList;
 
 import nz.ac.auckland.se281.Storage;
+import nz.ac.auckland.se281.Types.Location;
 
 public class ReviewStorage<T extends Review> extends Storage<T> {
     public ReviewStorage() {
@@ -54,6 +55,10 @@ public class ReviewStorage<T extends Review> extends Storage<T> {
           }
         }
         return results;
+    }
+
+    public ArrayList<T> getDatabase() {
+      return this.database;
     }
     
 }

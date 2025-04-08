@@ -1,6 +1,8 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import nz.ac.auckland.se281.Activities.Activity;
 import nz.ac.auckland.se281.Activities.ActivityStorage;
@@ -410,6 +412,45 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void displayTopActivities() {
-    // TODO implement
+    for (Location location : Location.values()) {
+        boolean isEmpty = true;
+        String topName = null;
+        float topAverage = 0;
+
+        // Hashmap to store each activity, and an integer array to store total and count
+        HashMap<String, int[]> ReviewMap = new HashMap<>();
+        for (Review review : this.reviewDatabase.getDatabase()) {
+            Activity activity = this.activityDatabase.fetchActivityFromId(review.getActivityId());
+            if (activity.getLocation() == location) {
+                isEmpty = false;
+                String activityName = activity.getName();
+                // Create a key-value pair for the activity if it doesn't already exist
+                ReviewMap.putIfAbsent(activityName, new int[2]);
+                
+                // Value[0] stores the total rating, value[1] stores count
+                ReviewMap.get(activityName)[0] += review.getRating();
+                ReviewMap.get(activityName)[1] ++;
+            }
+        }
+
+        // Iterate through the hashmap, finding the activity with the largest average
+        for (String key : ReviewMap.keySet()) {
+          float average = (float) (ReviewMap.get(key)[0] / ReviewMap.get(key)[1]);
+
+          if (average > topAverage) {
+            topAverage = average;
+            topName = key;
+          }
+        }
+
+        if (isEmpty) {
+            MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(location.toString());
+            continue;
+        }
+
+
+        // Print the top activity with the highest average rating
+        MessageCli.TOP_ACTIVITY.printMessage(location.toString(), topName, String.format("%.1f", topAverage));
+    }
   }
 }

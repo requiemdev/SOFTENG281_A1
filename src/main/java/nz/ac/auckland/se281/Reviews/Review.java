@@ -57,5 +57,9 @@ public abstract class Review {
     public String getReviewId() {
         return this.reviewId;
     }
+
+    public String getActivityId() {
+        return this.activityId;
+    }
     
 }
