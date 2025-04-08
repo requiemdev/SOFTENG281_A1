@@ -336,7 +336,11 @@ public class OperatorManagementSystem<T extends Review> {
           if ( ((ExpertReview) review).getRecommendation() ){
             System.out.println("Recommended by experts.");
           }
-          break;
+
+          if ( ((ExpertReview) review).hasImage() ){
+            MessageCli.REVIEW_ENTRY_IMAGES.printMessage(((ExpertReview) review).getImage());
+          }
+            break;
 
       }
       
@@ -371,7 +375,7 @@ public class OperatorManagementSystem<T extends Review> {
 
     Review currentReview = this.reviewDatabase.getReviewFromId(reviewId);
     if (!currentReview.getType().equals("Private")) {
-      MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+      MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
       return;
     }  
 
@@ -388,7 +392,21 @@ public class OperatorManagementSystem<T extends Review> {
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
-    // TODO implement
+    if (this.reviewDatabase.doesReviewExist(reviewId) == false) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+
+    Review currentReview = this.reviewDatabase.getReviewFromId(reviewId);
+    if (!currentReview.getType().equals("Expert")) {
+      MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
+      return;
+    }
+    
+    ((ExpertReview) currentReview).uploadImage(imageName);
+    MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
+
+
   }
 
   public void displayTopActivities() {
