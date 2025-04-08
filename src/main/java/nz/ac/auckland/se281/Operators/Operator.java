@@ -6,7 +6,6 @@ public class Operator {
   private String locationEnglish;
   private String locationTeReo;
   private String locationAbb;
-  private int id;
   private String operatorId;
 
   public Operator(
@@ -20,7 +19,6 @@ public class Operator {
     this.locationEnglish = locationEnglish;
     this.locationTeReo = locationTeReo;
     this.locationAbb = locationAbb;
-    this.id = id;
     this.operatorId = operatorId;
   }
 

@@ -35,7 +35,7 @@ public class Activity {
     return null;
   }
 
-  //Match activities with only operator id for util functions
+  // Match activities with only operator id for util functions
   public Activity getActivityMatchOperatorId(String keyword) {
     keyword = keyword.strip().toLowerCase();
     if (this.operatorId.toLowerCase().contains(keyword)) {

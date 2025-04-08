@@ -1,7 +1,6 @@
 package nz.ac.auckland.se281.Operators;
 
 import java.util.ArrayList;
-
 import nz.ac.auckland.se281.Storage;
 
 public class OperatorStorage<T extends Operator> extends Storage<T> {
