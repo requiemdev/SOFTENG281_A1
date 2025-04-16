@@ -12,7 +12,7 @@ public abstract class Review {
       String name, int rating, String comment, String activityId, String reviewId, String type) {
 
     // Rating min and max logic
-    if (rating < 0) {
+    if (rating <= 0) {
       rating = 1;
     } else if (rating > 5) {
       rating = 5;

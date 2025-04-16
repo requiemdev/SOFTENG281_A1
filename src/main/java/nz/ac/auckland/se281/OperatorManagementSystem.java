@@ -350,7 +350,7 @@ public class OperatorManagementSystem<T extends Review> {
 
           if ((((PrivateReview) review).getFollowUpStatus() == true)
               && (((PrivateReview) review).getResolvedStatus() == false)) {
-            System.out.println("Need to email 'felicia@email.com' for follow-up.");
+            System.out.println("Need to email '" + ((PrivateReview) review).getEmail() +"' for follow-up.");
             break;
           }
 
@@ -452,6 +452,9 @@ public class OperatorManagementSystem<T extends Review> {
       // Hashmap to store each activity, and an integer array to store total and count
       HashMap<String, int[]> reviewMap = new HashMap<>();
       for (Review review : this.reviewDatabase.getDatabase()) {
+        if (review.getType().equals("Private")) {
+          continue;
+        }
         Activity activity = this.activityDatabase.fetchActivityFromId(review.getActivityId());
         if (activity.getLocation() == location) {
           isEmpty = false;

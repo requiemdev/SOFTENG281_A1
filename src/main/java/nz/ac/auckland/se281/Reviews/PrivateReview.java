@@ -5,6 +5,7 @@ public class PrivateReview extends Review {
   private boolean followUp;
   private boolean resolved;
   private String followUpMessage;
+  private String email;
 
   public PrivateReview(
       String name,
@@ -15,7 +16,8 @@ public class PrivateReview extends Review {
       String email,
       String followUp) {
     super(name, rating, comment, activityId, reviewId, "Private");
-
+    
+    this.email = email;
     switch (followUp) {
       case "y":
         this.followUp = true;
@@ -48,5 +50,9 @@ public class PrivateReview extends Review {
 
   public String getFollowUpMessage() {
     return this.followUpMessage;
+  }
+
+  public String getEmail() {
+    return this.email;
   }
 }
