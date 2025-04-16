@@ -37,6 +37,7 @@ public class PrivateReview extends Review {
   public void followUp(String followUpMessage) {
     this.followUpMessage = followUpMessage;
     this.resolved = true;
+    this.followUp = true;
   }
 
   // Getter methods

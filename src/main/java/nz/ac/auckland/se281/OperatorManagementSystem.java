@@ -414,11 +414,11 @@ public class OperatorManagementSystem<T extends Review> {
     }
 
     // Do not resolve if follow up not required
-    if (((PrivateReview) currentReview).getFollowUpStatus() == false) {
-      System.out.println(
-          String.format("Review not resolved: '%s' is not requested for a follow up.", reviewId));
-      return;
-    }
+    // if (((PrivateReview) currentReview).getFollowUpStatus() == false) {
+    //   System.out.println(
+    //       String.format("Review not resolved: '%s' is not requested for a follow up.", reviewId));
+    //   return;
+    // }
 
     ((PrivateReview) currentReview).followUp(response);
     MessageCli.REVIEW_RESOLVED.printMessage(reviewId);
