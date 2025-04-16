@@ -29,6 +29,9 @@ public class Activity {
     keyword = keyword.strip().toLowerCase();
     if (this.activityName.toLowerCase().contains(keyword)
         || this.location.toString().toLowerCase().contains(keyword)
+        || this.location.getNameEnglish().toLowerCase().contains(keyword)
+        || this.location.getNameTeReo().toLowerCase().contains(keyword)
+        || this.location.getLocationAbbreviation().toLowerCase().contains(keyword)
         || this.type.toString().toLowerCase().contains(keyword)
         || keyword.equals("*")) {
       return this;
