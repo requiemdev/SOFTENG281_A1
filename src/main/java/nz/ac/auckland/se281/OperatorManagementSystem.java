@@ -350,7 +350,8 @@ public class OperatorManagementSystem<T extends Review> {
 
           if ((((PrivateReview) review).getFollowUpStatus() == true)
               && (((PrivateReview) review).getResolvedStatus() == false)) {
-            System.out.println("Need to email '" + ((PrivateReview) review).getEmail() +"' for follow-up.");
+            System.out.println(
+                "Need to email '" + ((PrivateReview) review).getEmail() + "' for follow-up.");
             break;
           }
 
@@ -416,7 +417,8 @@ public class OperatorManagementSystem<T extends Review> {
     // Do not resolve if follow up not required
     // if (((PrivateReview) currentReview).getFollowUpStatus() == false) {
     //   System.out.println(
-    //       String.format("Review not resolved: '%s' is not requested for a follow up.", reviewId));
+    //       String.format("Review not resolved: '%s' is not requested for a follow up.",
+    // reviewId));
     //   return;
     // }
 

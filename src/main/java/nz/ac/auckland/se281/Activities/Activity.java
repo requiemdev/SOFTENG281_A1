@@ -27,6 +27,7 @@ public class Activity {
   // Match activities for the search activities function and return the found activity
   public Activity getActivityMatch(String keyword) {
     keyword = keyword.strip().toLowerCase();
+    // Search each field for keyword
     if (this.activityName.toLowerCase().contains(keyword)
         || this.location.toString().toLowerCase().contains(keyword)
         || this.location.getNameEnglish().toLowerCase().contains(keyword)
